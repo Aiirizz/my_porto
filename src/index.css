@@ -37,7 +37,7 @@ All colors MUST be HSL.
     --ring: 217 91% 60%;
 
     --radius: 0.5rem;
-    
+
     /* Custom gradients for developer portfolio */
     --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(215 30% 12%));
     --gradient-accent: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(200 91% 55%) 100%);
@@ -60,40 +60,54 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 215 35% 6%;
+    --background: 215 35% 8%;
     --foreground: 210 40% 98%;
 
-    --card: 220 30% 10%;
+    --card: 220 30% 12%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 220 30% 10%;
+    --popover: 220 30% 12%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 217 91% 65%;
-    --primary-foreground: 215 35% 6%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 215 35% 8%;
 
-    --secondary: 215 25% 12%;
+    --secondary: 215 25% 15%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 215 25% 12%;
-    --muted-foreground: 215 20% 70%;
+    --muted: 215 25% 15%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 217 91% 65%;
-    --accent-foreground: 215 35% 6%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 215 35% 8%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 215 25% 18%;
-    --input: 215 25% 18%;
-    --ring: 217 91% 65%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    /* Custom gradients for developer portfolio */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(215 30% 12%));
+    --gradient-accent: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(200 91% 55%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -105,5 +119,51 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Dialog Animations (Modern CSS with Transition) */
+  dialog {
+    opacity: 0;
+    transform: scale(0.75) translateY(-20px);
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: scale(0.75) translateY(-20px);
+    }
+  }
+
+  /* Backdrop Animations */
+  dialog::backdrop {
+    background-color: hsla(var(--background) / 0);
+    backdrop-filter: blur(0px);
+    transition:
+      background-color 0.3s ease-out,
+      backdrop-filter 0.3s ease-out,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    background-color: hsla(var(--background) / 0.8);
+    backdrop-filter: blur(8px);
+  }
+
+  @starting-style {
+    dialog[open]::backdrop {
+      background-color: hsla(var(--background) / 0);
+      backdrop-filter: blur(0px);
+    }
   }
 }
